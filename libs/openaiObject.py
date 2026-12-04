@@ -12,14 +12,14 @@ class openaiObject():
             api_key=self.api_key
         )
 
-    def get_auth(self):
+    def get_auth(self, timeout):
         '''
         Authenticate with OpenAI API
         '''
-        self.client.models.list()
+        self.client.models.list(timeout=timeout)
         print("Authentication successful")
 
-    def get_completions(self, prompt, model, max_tokens, temperature, top_p, frequency_penalty, presence_penalty, stop):
+    def get_completions(self, prompt, model, max_tokens, temperature, top_p, frequency_penalty, presence_penalty, stop, timeout):
         '''
         Get text completions from OpenAI API
         '''
@@ -33,36 +33,37 @@ class openaiObject():
             frequency_penalty=frequency_penalty,
             presence_penalty=presence_penalty,
             stop=stop,
+            timeout=timeout
         )
 
         result = response.choices[0].text
 
         return result
 
-    def get_transcript(self, audio_file):
+    def get_transcript(self, audio_file, timeout):
         '''
         Get text transcript from OpenAI API
         '''
         audio_ = open(audio_file, "rb")
-        transcript = self.client.audio.transcriptions.create(model="whisper-1", file=audio_)
+        transcript = self.client.audio.transcriptions.create(model="whisper-1", file=audio_, timeout=timeout)
         print("Transcript: ", transcript)
 
         result = transcript.text.encode().decode('unicode_escape').encode('latin-1').decode('utf-8')
 
         return result
 
-    def get_audio_translations(self, audio_file):
+    def get_audio_translations(self, audio_file, timeout):
         '''
         Get audio translations from OpenAI API
         '''
         audio_ = open(audio_file, "rb")
-        translation = self.client.audio.translations.create(model="whisper-1", file=audio_)
+        translation = self.client.audio.translations.create(model="whisper-1", file=audio_, timeout=timeout)
 
         result = translation.text.encode().decode('unicode_escape').encode('latin-1').decode('utf-8')
 
         return result
 
-    def get_chat_completions(self, model, messages, temperature, n, stop, max_tokens, only_text=False, schema_dict=None):
+    def get_chat_completions(self, model, messages, temperature, n, stop, max_tokens, timeout, only_text=False, schema_dict=None):
         '''
         Get chat completions from OpenAI API
         '''
@@ -74,7 +75,8 @@ class openaiObject():
             "temperature": temperature,
             "n":n,
             "stop": stop,
-            "max_tokens": max_tokens
+            "max_tokens": max_tokens,
+            "timeout": timeout,
         }
 
         if schema_dict:
@@ -142,11 +144,11 @@ class openaiObject():
 
 
 
-    def get_models(self):
+    def get_models(self, timeout):
         '''
         Returns the list of openai models
         '''
-        models = self.client.models.list()
+        models = self.client.models.list(timeout=timeout)
         result = sorted([model.id for model in models.data])
 
         return result
