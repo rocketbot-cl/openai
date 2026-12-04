@@ -7,7 +7,7 @@
         "pr": "Este módulo conecta-se à API da OpenAI. Pode executar ações como fazer uma consulta a um modelo de linguagem natural, transcrever um áudio ou traduzir um áudio para inglês."
     },
     "disclaimer":"THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.",
-    "version":"3.2.8",
+    "version":"3.2.9",
     "license": "MIT",
     "homepage":"http://rocketbot.com/",
     "linux": true,
@@ -82,14 +82,37 @@
                     {
                         "type": "input",
                         "placeholder": {
+                        "es": "600",
+                        "en": "600",
+                        "pr": "600"
+                        },
+                        "title": {
+                        "es": "Tiempo de espera:",
+                        "en": "Timeout:",
+                        "pr": "Tempo de espera:"
+                        },
+                        "description": {
+                        "es": "Tiempo de espera en segundos. El valor por defecto es 600.",
+                        "en": "Timeout in seconds. Default is 600.",
+                        "pr": "Tempo de espera em segundos. O padrão é 600"
+                        },
+                        "id": "timeout",
+                        "css": "col-md-6",
+                        "data_type": "int",
+                        "default": 600,
+                        "required": false
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
                             "es": "Variable",
                             "en": "Variable",
                             "pr": "Variável"
                         },
                         "title": {
-                            "es": "Variable donde se almacenará el resultado de la conexión",
-                            "en": "Variable where the result of the connection will be stored",
-                            "pr": "Variável onde o resultado da conexão será armazenado"
+                            "es": "Asignar resultado de conexión a variable",
+                            "en": "Assign connection result to variable",
+                            "pr": "Atribuir resultado da conexão a variável"
                         },
                         "description": {
                             "es": "Variable donde se almacenará el resultado de la conexión. Devolverá True si la conexión fue exitosa",
@@ -257,7 +280,7 @@
                             "pr": "Sequência de texto opcional na qual, se aparecer, a resposta para."
                         },
                         "id": "stop_sequence",
-                        "css": "col-md-6"
+                        "css": "col-md-4"
                     },
                     {
                         "type": "input",
@@ -283,7 +306,30 @@
                         },
                         "remove_vars": true,
                         "id": "result_var",
-                        "css": "col-md-6"
+                        "css": "col-md-4"
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                        "es": "600",
+                        "en": "600",
+                        "pr": "600"
+                        },
+                        "title": {
+                        "es": "Tiempo de espera:",
+                        "en": "Timeout:",
+                        "pr": "Tempo de espera:"
+                        },
+                        "description": {
+                        "es": "Tiempo de espera en segundos. El valor por defecto es 600.",
+                        "en": "Timeout in seconds. Default is 600.",
+                        "pr": "Tempo de espera em segundos. O padrão é 600"
+                        },
+                        "id": "timeout",
+                        "css": "col-md-4",
+                        "data_type": "int",
+                        "default": 600,
+                        "required": false
                     }
                 ]
             },
@@ -334,7 +380,30 @@
                             "pr": "Caminho para o arquivo de áudio que será transcrito"
                         },
                         "id": "audio_file",
-                        "css": "col-md-6"
+                        "css": "col-md-12"
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                        "es": "600",
+                        "en": "600",
+                        "pr": "600"
+                        },
+                        "title": {
+                        "es": "Tiempo de espera:",
+                        "en": "Timeout:",
+                        "pr": "Tempo de espera:"
+                        },
+                        "description": {
+                        "es": "Tiempo de espera en segundos. El valor por defecto es 600.",
+                        "en": "Timeout in seconds. Default is 600.",
+                        "pr": "Tempo de espera em segundos. O padrão é 600"
+                        },
+                        "id": "timeout",
+                        "css": "col-md-6",
+                        "data_type": "int",
+                        "default": 600,
+                        "required": false
                     },
                     {
                         "type": "input",
@@ -411,7 +480,30 @@
                             "pr": "Caminho para o arquivo de áudio que deseja traduzir para o inglês"
                         },
                         "id": "audio_file",
-                        "css": "col-md-6"
+                        "css": "col-md-12"
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                        "es": "600",
+                        "en": "600",
+                        "pr": "600"
+                        },
+                        "title": {
+                        "es": "Tiempo de espera:",
+                        "en": "Timeout:",
+                        "pr": "Tempo de espera:"
+                        },
+                        "description": {
+                        "es": "Tiempo de espera en segundos. El valor por defecto es 600.",
+                        "en": "Timeout in seconds. Default is 600.",
+                        "pr": "Tempo de espera em segundos. O padrão é 600"
+                        },
+                        "id": "timeout",
+                        "css": "col-md-6",
+                        "data_type": "int",
+                        "default": 600,
+                        "required": false
                     },
                     {
                         "type": "input",
@@ -706,14 +798,56 @@
                     {
                         "type": "input",
                         "placeholder": {
+                            "es": "30",
+                            "en": "30",
+                            "pr": "30"
+                        },
+                        "title": {
+                            "es": "Tiempo para conectar (seg):",
+                            "en": "Connection timeout (sec):",
+                            "pr": "Tempo para conectar (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos para establecer la conexión con OpenAi. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with OpenAi. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Padrão 30."
+                        },
+                        "id": "connect_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "300",
+                            "en": "300",
+                            "pr": "300"
+                        },
+                        "title": {
+                            "es": "Tiempo máximo de respuesta (seg):",
+                            "en": "Response timeout (sec):",
+                            "pr": "Tempo máximo de resposta (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos de espera de la respuesta de la task. Por defecto 300 (5 min). Si se supera, el comando lanza un error.",
+                            "en": "Maximum seconds to wait for the task response. Default 300 (5 min). If exceeded, the command raises an error.",
+                            "pr": "Segundos máximos de espera da resposta da task. Padrão 300 (5 min). Se excedido, o comando gera um erro."
+                        },
+                        "id": "read_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
                             "es": "Variable",
                             "en": "Variable",
                             "pr": "Variável"
                         },
                         "title": {
-                            "es": "Variable donde se almacena el resultado de OpenAI",
-                            "en": "Variable where to save the result of OpenAI",
-                            "pr": "Variável onde salvar o resultado do OpenAI"
+                            "es": "Asignar resultado a variable",
+                            "en": "Assign result to variable",
+                            "pr": "Atribuir resultado a variável"
                         },
                         "description": {
                             "es": "Variable donde se almacena el resultado de OpenAI",
@@ -763,6 +897,29 @@
                     {
                         "type": "input",
                         "placeholder": {
+                        "es": "600",
+                        "en": "600",
+                        "pr": "600"
+                        },
+                        "title": {
+                        "es": "Tiempo de espera:",
+                        "en": "Timeout:",
+                        "pr": "Tempo de espera:"
+                        },
+                        "description": {
+                        "es": "Tiempo de espera en segundos. El valor por defecto es 600.",
+                        "en": "Timeout in seconds. Default is 600.",
+                        "pr": "Tempo de espera em segundos. O padrão é 600"
+                        },
+                        "id": "timeout",
+                        "css": "col-md-6",
+                        "data_type": "int",
+                        "default": 600,
+                        "required": false
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
                             "es": "Variable",
                             "en": "Variable",
                             "pr": "Variável"
@@ -784,7 +941,7 @@
                         },
                         "remove_vars": true,
                         "id": "result_var",
-                        "css": "col-md-12"
+                        "css": "col-md-6"
                     }
                 ]
             },
@@ -956,6 +1113,29 @@
                         },
                         "id": "stop_sequence",
                         "css": "col-md-4"
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                        "es": "600",
+                        "en": "600",
+                        "pr": "600"
+                        },
+                        "title": {
+                        "es": "Tiempo de espera:",
+                        "en": "Timeout:",
+                        "pr": "Tempo de espera:"
+                        },
+                        "description": {
+                        "es": "Tiempo de espera en segundos. El valor por defecto es 600.",
+                        "en": "Timeout in seconds. Default is 600.",
+                        "pr": "Tempo de espera em segundos. O padrão é 600"
+                        },
+                        "id": "timeout",
+                        "css": "col-md-6",
+                        "data_type": "int",
+                        "default": 600,
+                        "required": false
                     },
                     {
                         "type": "input",
