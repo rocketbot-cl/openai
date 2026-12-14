@@ -94,8 +94,8 @@ To indicate a nested object, you can use another dictionary with the same struct
 |Length of the response|Maximum length of the response. Default 256. Reasoning models (o1, o3, gpt-5, etc.) may return empty responses if a high value is not set, potentially needing up to 8000.|256|
 |Stop sequence|Optional text sequence in which if it appears, the response stops.| |
 |Get only text from the response|If activated, only the text of the response will be obtained, without the rest of the information.|False|
-|Connection timeout (sec)|Maximum seconds to establish the connection with OpenAi. Default 30.|30|
-|Response timeout (sec)|Maximum seconds to wait for the task response. Default 300 (5 min). If exceeded, the command raises an error.|300|
+|Connection timeout (sec)|Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the task response. Default 600 (10 min). If exceeded, the command raises an error.|600|
 |Assign result to variable|Variable where to save the result of OpenAI|Variable|
 
 ### Get models

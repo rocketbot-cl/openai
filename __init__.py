@@ -35,6 +35,10 @@ try:
     import traceback
     import platform
 
+    GetParams = GetParams # type:ignore
+    SetVar = SetVar # type:ignore
+    PrintException = PrintException # type:ignore
+
     base_path = tmp_global_obj["basepath"]
     cur_path = base_path + 'modules' + os.sep + 'OpenAI' + os.sep + 'libs' + os.sep
     if cur_path not in sys.path:
@@ -63,8 +67,8 @@ try:
             raise e
         
         
-    import r_openai as openai 
-    from openaiObject import openaiObject
+    import r_openai as openai # type:ignore
+    from openaiObject import openaiObject # type:ignore
     global mod_openai
 
     """
@@ -157,7 +161,6 @@ try:
     POST = "POST"
     DEFAULT_TIMEOUT = 600          # OpenAI default timeout.
     DEFAULT_CONNECT_TIMEOUT = 30   # seconds to establish the connection
-    DEFAULT_READ_TIMEOUT = 300     # seconds to wait for run_task response (WAIT mode)
 
     def to_seconds(value, default):
         try:
@@ -227,7 +230,7 @@ try:
 
             try:
                 mod_openai = openaiObject(api_key)
-                auth = mod_openai.get_auth(timeout)
+                auth = mod_openai.get_auth(timeout=timeout)
                 SetVar(result, True)
 
             except Exception as e:
@@ -243,7 +246,7 @@ try:
             max_tokens = int(GetParams("max_tokens")) if GetParams("max_tokens") else 256
             stop = GetParams("stop_sequence") if GetParams("stop_sequence") else None
             result = GetParams("result_var")
-            timeout = GetParams("Timeout") or ""
+            timeout = GetParams("timeout") or ""
             timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
 
             response = mod_openai.get_completions(prompt, model, max_tokens, temperature, 1, 0, 0, stop, timeout=timeout)
@@ -256,10 +259,10 @@ try:
         if module == "whisper":
             audio_file = GetParams("audio_file")
             result = GetParams("result_var")
-            timeout = GetParams("Timeout") or ""
+            timeout = GetParams("timeout") or ""
             timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
 
-            response = mod_openai.get_transcript(audio_file, timeout)
+            response = mod_openai.get_transcript(audio_file, timeout=timeout)
             print(timeout)
 
             SetVar(result, response)
@@ -267,10 +270,10 @@ try:
         if module == "translate":
             audio_file = GetParams("audio_file")
             result = GetParams("result_var")
-            timeout = GetParams("Timeout") or ""
+            timeout = GetParams("timeout") or ""
             timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
             
-            response = mod_openai.get_audio_translations(audio_file, timeout)
+            response = mod_openai.get_audio_translations(audio_file, timeout=timeout)
             SetVar(result, response)
             
         if module == "chat":
@@ -297,7 +300,7 @@ try:
             if not detail:
                 detail = "low"
             if image_path:
-                timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(read_timeout, DEFAULT_READ_TIMEOUT))
+                timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(read_timeout, DEFAULT_TIMEOUT))
                 base64_image = mod_openai.encode_image(image_path)
                 extension = image_path.split(".")[-1]
                 
@@ -374,15 +377,12 @@ try:
                     response = response.json()
 
             else:
-                if connect_timeout or read_timeout:
-                    timeout = to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT) + to_seconds(read_timeout, DEFAULT_READ_TIMEOUT)
-                else:
-                    timeout = DEFAULT_TIMEOUT
+                timeout = to_seconds(read_timeout, DEFAULT_TIMEOUT)
 
                 if schema_dict:
                     schema_dict = ast.literal_eval(schema_dict)
 
-                response = mod_openai.get_chat_completions(model, messages, temperature, n, stop, max_tokens, timeout, only_text, schema_dict)
+                response = mod_openai.get_chat_completions(model, messages, temperature, n, stop, max_tokens, only_text=only_text, schema_dict=schema_dict, timeout=timeout)
 
             
             SetVar(result, response)

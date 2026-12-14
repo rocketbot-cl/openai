@@ -94,8 +94,8 @@ Para indicar um objeto aninhado, você pode usar outro dicionário com a mesma e
 |Comprimento da resposta|Comprimento máximo da resposta. Padrão 256. Modelos de raciocínio (o1, o3, gpt-5, etc.) podem retornar respostas vazias se um valor alto não for definido, podendo precisar de até 8000.|256|
 |Sequência de parada|Sequência de texto opcional na qual, se aparecer, a resposta para.| |
 |Obter apenas texto da resposta|Se ativado, apenas o texto da resposta será obtido, sem o restante das informações.|False|
-|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o OpenAi. Padrão 30.|30|
-|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta da task. Padrão 300 (5 min). Se excedido, o comando gera um erro.|300|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30.|30|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta da task. Padrão 600 (10 min). Se excedido, o comando gera um erro.|600|
 |Atribuir resultado a variável|Variável onde salvar o resultado do OpenAI|Variável|
 
 ### Obter modelos

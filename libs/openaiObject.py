@@ -2,6 +2,9 @@ import json
 import base64
 from r_openai import OpenAI
 
+
+DEFAULT_TIMEOUT = 600.0          # OpenAI default timeout.
+
 class openaiObject():
     def __init__(self, api_key):
         self.api_key = api_key
@@ -12,14 +15,14 @@ class openaiObject():
             api_key=self.api_key
         )
 
-    def get_auth(self, timeout):
+    def get_auth(self, timeout=DEFAULT_TIMEOUT):
         '''
         Authenticate with OpenAI API
         '''
         self.client.models.list(timeout=timeout)
         print("Authentication successful")
 
-    def get_completions(self, prompt, model, max_tokens, temperature, top_p, frequency_penalty, presence_penalty, stop, timeout):
+    def get_completions(self, prompt, model, max_tokens, temperature, top_p, frequency_penalty, presence_penalty, stop, timeout=DEFAULT_TIMEOUT):
         '''
         Get text completions from OpenAI API
         '''
@@ -40,7 +43,7 @@ class openaiObject():
 
         return result
 
-    def get_transcript(self, audio_file, timeout):
+    def get_transcript(self, audio_file, timeout=DEFAULT_TIMEOUT):
         '''
         Get text transcript from OpenAI API
         '''
@@ -52,7 +55,7 @@ class openaiObject():
 
         return result
 
-    def get_audio_translations(self, audio_file, timeout):
+    def get_audio_translations(self, audio_file, timeout=DEFAULT_TIMEOUT):
         '''
         Get audio translations from OpenAI API
         '''
@@ -63,7 +66,7 @@ class openaiObject():
 
         return result
 
-    def get_chat_completions(self, model, messages, temperature, n, stop, max_tokens, timeout, only_text=False, schema_dict=None):
+    def get_chat_completions(self, model, messages, temperature, n, stop, max_tokens, only_text=False, schema_dict=None, timeout=DEFAULT_TIMEOUT):
         '''
         Get chat completions from OpenAI API
         '''
@@ -144,7 +147,7 @@ class openaiObject():
 
 
 
-    def get_models(self, timeout):
+    def get_models(self, timeout=DEFAULT_TIMEOUT):
         '''
         Returns the list of openai models
         '''

@@ -95,8 +95,8 @@ Para indicar un objeto anidado, se puede usar otro diccionario con la misma estr
 |Longitud de la respuesta|Longitud máxima de la respuesta. Por defecto 256. Los modelos de razonamiento (o1, o3, gpt-5, etc.) pueden devolver respuestas vacías si no se pone un valor alto, pudiendo llegar a necesitar 8000.|256|
 |Secuencia de fin|Secuencia de texto opcional en la cual si aparece, la respuesta se detiene.| |
 |Obtener solo texto de la respuesta|Si se activa, solo se obtendrá el texto de la respuesta, sin el resto de información.|False|
-|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con OpenAi. Por defecto 30.|30|
-|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta de la task. Por defecto 300 (5 min). Si se supera, el comando lanza un error.|300|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta de la task. Por defecto 600 (10 min). Si se supera, el comando lanza un error.|600|
 |Asignar resultado a variable|Variable donde se almacena el resultado de OpenAI|Variable|
 
 ### Obtener modelos
