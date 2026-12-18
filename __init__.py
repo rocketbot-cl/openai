@@ -170,7 +170,7 @@ try:
                 timeout = float(timeout_value)
             except ValueError:
                 raise Exception("The timeout must be a number in seconds")
-            if timeout_value <= 0:
+            if timeout <= 0:
                 raise Exception("The Timeout must be greater than 0")
 
         return timeout
