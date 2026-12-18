@@ -153,7 +153,7 @@ class openaiObject():
         '''
         Returns the list of openai models
         '''
-        models = self.client.with_options(max_retries=0).models.list(timeout=timeout)
+        models = self.client.models.list(timeout=timeout)
         result = sorted([model.id for model in models.data])
 
         return result

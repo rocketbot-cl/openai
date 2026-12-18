@@ -330,24 +330,43 @@
                     {
                         "type": "input",
                         "placeholder": {
-                        "es": "600",
-                        "en": "600",
-                        "pr": "600"
+                            "es": "30",
+                            "en": "30",
+                            "pr": "30"
                         },
                         "title": {
-                        "es": "Tiempo de espera:",
-                        "en": "Timeout:",
-                        "pr": "Tempo de espera:"
+                            "es": "Tiempo para conectar (seg):",
+                            "en": "Connection timeout (sec):",
+                            "pr": "Tempo para conectar (seg):"
                         },
                         "description": {
-                        "es": "Tiempo de espera en segundos. El valor por defecto es 600.",
-                        "en": "Timeout in seconds. Default is 600.",
-                        "pr": "Tempo de espera em segundos. O padrão é 600"
+                            "es": "Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30."
                         },
-                        "id": "timeout",
-                        "css": "col-md-4",
-                        "data_type": "int",
-                        "default": 600,
+                        "id": "connect_timeout",
+                        "css": "col-md-6",
+                        "required": false
+                    },
+                    {
+                        "type": "input",
+                        "placeholder": {
+                            "es": "600",
+                            "en": "600",
+                            "pr": "600"
+                        },
+                        "title": {
+                            "es": "Tiempo máximo de respuesta (seg):",
+                            "en": "Response timeout (sec):",
+                            "pr": "Tempo máximo de resposta (seg):"
+                        },
+                        "description": {
+                            "es": "Segundos máximos de espera de la respuesta. Por defecto 600 (10 min). Si se supera, el comando lanza un error.",
+                            "en": "Maximum seconds to wait for the response. Default 600 (10 min). If exceeded, the command raises an error.",
+                            "pr": "Segundos máximos de espera da resposta. Padrão 600 (10 min). Se excedido, o comando gera um erro."
+                        },
+                        "id": "read_timeout",
+                        "css": "col-md-6",
                         "required": false
                     }
                 ]

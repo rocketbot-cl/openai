@@ -301,8 +301,6 @@ try:
             schema_dict = GetParams("schema")
             connect_timeout = GetParams("connect_timeout") or ""
             read_timeout = GetParams("read_timeout") or ""
-            timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
-
             if not messages:
                 raise Exception("Messages parameter is required")
             
@@ -310,6 +308,7 @@ try:
                 detail = "low"
                 
             if image_path:
+                timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(read_timeout, DEFAULT_TIMEOUT))
                 base64_image = mod_openai.encode_image(image_path)
                 extension = image_path.split(".")[-1]
                 
@@ -386,6 +385,8 @@ try:
                     response = response.json()
 
             else:
+                timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
+
                 if schema_dict:
                     schema_dict = ast.literal_eval(schema_dict)
 
