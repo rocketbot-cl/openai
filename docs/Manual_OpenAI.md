@@ -42,7 +42,8 @@ This command connects to OpenAI with the specified secret API key.
 |Parameters|Description|example|
 | --- | --- | --- |
 |Secret API key|Secret API key needed to connect. It is obtained from the page https//platform.openai.com/account/api-keys|000-000|
-|Timeout|Timeout in seconds. Default is 600.|600|
+|Connection timeout (sec)|Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the task response. Default 600 (10 min). If exceeded, the command raises an error.|600|
 |Assign connection result to variable|Variable where the result of the connection will be stored. It will return True if the connection was successful|Variable|
 
 ### Make query (deprecated)
@@ -64,7 +65,8 @@ This command transcribes an audio to text. The connection command must be execut
 |Parameters|Description|example|
 | --- | --- | --- |
 |Audio file|Path to the audio file to be transcribed|C:/Users/User/Desktop/audio.mp3|
-|Timeout|Timeout in seconds. Default is 600.|600|
+|Connection timeout (sec)|Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the task response. Default 600 (10 min). If exceeded, the command raises an error.|600|
 |Variable where the result will be stored|Variable where the result of the transcription will be stored|Variable|
 
 ### Translate audio
@@ -73,7 +75,8 @@ This command translates an audio to text in English. The connection command must
 |Parameters|Description|example|
 | --- | --- | --- |
 |Audio file|Path to the audio file to be translated to English|C:/Users/User/Desktop/audio.mp3|
-|Timeout|Timeout in seconds. Default is 600.|600|
+|Connection timeout (sec)|Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the task response. Default 600 (10 min). If exceeded, the command raises an error.|600|
 |Variable where the result will be stored|Variable where the result of the translation will be stored|Variable|
 
 ### Make a query in chat
@@ -103,7 +106,8 @@ To indicate a nested object, you can use another dictionary with the same struct
 This command returns the available models. The connection command must be executed previously.
 |Parameters|Description|example|
 | --- | --- | --- |
-|Timeout|Timeout in seconds. Default is 600.|600|
+|Connection timeout (sec)|Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the task response. Default 600 (10 min). If exceeded, the command raises an error.|600|
 |Variable where the result will be stored|Variable where the result of the models will be stored|Variable|
 
 ### Ask
@@ -117,5 +121,6 @@ This command asks OpenAI for an answer. You need to have an OpenAI key. Go to ht
 |Temperature|Default 0. Value between 0 and 1. The higher the value, the more creative the answers will be, but they can also be more incoherent.|0|
 |Length of the response|Maximum length of the response. Default 256.|256|
 |Stop sequence|Optional text sequence in which if it appears, the response stops.| |
-|Timeout|Timeout in seconds. Default is 600.|600|
+|Connection timeout (sec)|Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.|30|
+|Response timeout (sec)|Maximum seconds to wait for the task response. Default 600 (10 min). If exceeded, the command raises an error.|600|
 |Variable where to save the result of OpenAI|Variable where to save the result of OpenAI|Variable|

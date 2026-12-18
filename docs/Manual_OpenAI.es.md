@@ -43,7 +43,8 @@ Este comando conecta a OpenAI con la API key secreta especificada.
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |API key secreta|API key secreta necesaria para conectarse. Se obtiene de la pagina https//platform.openai.com/account/api-keys|000-000|
-|Tiempo de espera|Tiempo de espera en segundos. El valor por defecto es 600.|600|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta de la task. Por defecto 600 (10 min). Si se supera, el comando lanza un error.|600|
 |Asignar resultado de conexión a variable|Variable donde se almacenará el resultado de la conexión. Devolverá True si la conexión fue exitosa|Variable|
 
 ### Realizar consulta (deprecated)
@@ -65,7 +66,8 @@ Este comando transcribe un audio a texto. Debe ejecutarse el comando de conexió
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |Archivo de audio|Ruta al archivo de audio que se desea transcribir|C:/Users/User/Desktop/audio.mp3|
-|Tiempo de espera|Tiempo de espera en segundos. El valor por defecto es 600.|600|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta de la task. Por defecto 600 (10 min). Si se supera, el comando lanza un error.|600|
 |Variable donde se almacenará el resultado|Variable donde se almacenará el resultado de la transcripción|Variable|
 
 ### Traducir audio
@@ -74,7 +76,8 @@ Este comando traduce un audio a texto en inglés. El comando de conexión debe s
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |Archivo de audio|Ruta al archivo de audio que se desea traducir al inglés|C:/Users/User/Desktop/audio.mp3|
-|Tiempo de espera|Tiempo de espera en segundos. El valor por defecto es 600.|600|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta de la task. Por defecto 600 (10 min). Si se supera, el comando lanza un error.|600|
 |Variable donde se almacenará el resultado|Variable donde se almacenará el resultado de la traducción|Variable|
 
 ### Realizar consulta en chat
@@ -104,7 +107,8 @@ Para indicar un objeto anidado, se puede usar otro diccionario con la misma estr
 Este comando devuelve los modelos disponibles. Debe ejecutarse el comando de conexión previamente.
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
-|Tiempo de espera|Tiempo de espera en segundos. El valor por defecto es 600.|600|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta de la task. Por defecto 600 (10 min). Si se supera, el comando lanza un error.|600|
 |Variable donde se almacenará el resultado|Variable donde se almacenará el resultado de los modelos|Variable|
 
 ### Preguntar
@@ -118,5 +122,6 @@ Este comando Consulta a OpenAI para obtener una respuesta. Necesitas tener una c
 |Temperatura|Por defecto 0. Valor entre 0 y 1. Cuanto mayor sea el valor, las respuestas serán más creativas, pero también pueden llegar a ser más incoherentes.|0|
 |Longitud de la respuesta|Longitud máxima de la respuesta. Por defecto 256.|256|
 |Secuencia de fin|Secuencia de texto opcional en la cual si aparece, la respuesta se detiene.| |
-|Tiempo de espera|Tiempo de espera en segundos. El valor por defecto es 600.|600|
+|Tiempo para conectar (seg)|Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.|30|
+|Tiempo máximo de respuesta (seg)|Segundos máximos de espera de la respuesta de la task. Por defecto 600 (10 min). Si se supera, el comando lanza un error.|600|
 |Variable donde se almacena el resultado de OpenAI|Variable donde se almacena el resultado de OpenAI|Variable|

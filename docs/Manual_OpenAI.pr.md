@@ -42,7 +42,8 @@ Este comando conecta a OpenAI con la API key secreta especificada.
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |Secret API key|Secret API key necessária para se conectar. Ela é obtida na página https//platform.openai.com/account/api-keys|000-000|
-|Tempo de espera|Tempo de espera em segundos. O padrão é 600|600|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30.|30|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta da task. Padrão 600 (10 min). Se excedido, o comando gera um erro.|600|
 |Atribuir resultado da conexão a variável|Variável onde o resultado da conexão será armazenado. Ele retornará True se a conexão for bem-sucedida|Variável|
 
 ### Fazer uma consulta (obsoleto)
@@ -64,7 +65,8 @@ Este comando transcreve um áudio para texto. O comando de conexão deve ser exe
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |Arquivo de áudio|Caminho para o arquivo de áudio que será transcrito|C:/Users/User/Desktop/audio.mp3|
-|Tempo de espera|Tempo de espera em segundos. O padrão é 600|600|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30.|30|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta da task. Padrão 600 (10 min). Se excedido, o comando gera um erro.|600|
 |Variável onde o resultado será armazenado|Variável onde o resultado da transcrição será armazenado|Variável|
 
 ### Traduzir áudio
@@ -73,7 +75,8 @@ Este comando traduz um áudio para texto em inglês. O comando de conexão deve 
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |Arquivo de áudio|Caminho para o arquivo de áudio que deseja traduzir para o inglês|C:/Users/User/Desktop/audio.mp3|
-|Tempo de espera|Tempo de espera em segundos. O padrão é 600|600|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30.|30|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta da task. Padrão 600 (10 min). Se excedido, o comando gera um erro.|600|
 |Variável onde o resultado será armazenado|Variável onde o resultado da tradução será armazenado|Variável|
 
 ### Fazer uma consulta em chat
@@ -103,7 +106,8 @@ Para indicar um objeto aninhado, você pode usar outro dicionário com a mesma e
 Este comando recupera os modelos disponíveis. O comando de conexão deve ser executado previamente.
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
-|Tempo de espera|Tempo de espera em segundos. O padrão é 600|600|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30.|30|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta da task. Padrão 600 (10 min). Se excedido, o comando gera um erro.|600|
 |Variável onde o resultado será armazenado|Variável onde o resultado dos modelos será armazenado|Variável|
 
 ### Perguntar
@@ -117,5 +121,6 @@ Este comando pergunta à OpenAI para obter uma resposta. Você precisa ter uma c
 |Temperatura|Padrão 0. Valor entre 0 e 1. Quanto maior o valor, mais criativas serão as respostas, mas também podem ser mais incoerentes.|0|
 |Comprimento da resposta|Comprimento máximo da resposta. Padrão 256.|256|
 |Sequência de parada|Sequência de texto opcional na qual, se aparecer, a resposta para.| |
-|Tempo de espera|Tempo de espera em segundos. O padrão é 600|600|
+|Tempo para conectar (seg)|Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30.|30|
+|Tempo máximo de resposta (seg)|Segundos máximos de espera da resposta da task. Padrão 600 (10 min). Se excedido, o comando gera um erro.|600|
 |Variável onde salvar o resultado do OpenAI|Variável onde salvar o resultado do OpenAI|Variável|

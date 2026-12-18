@@ -1,9 +1,11 @@
 import json
 import base64
 from r_openai import OpenAI
+from httpx import Timeout
 
-
+DEFAULT_CONNECT_TIMEOUT = 30   # seconds to establish the connection
 DEFAULT_TIMEOUT = 600.0          # OpenAI default timeout.
+TIMEOUT = Timeout(DEFAULT_TIMEOUT, connect=DEFAULT_TIMEOUT)
 
 class openaiObject():
     def __init__(self, api_key):
@@ -15,14 +17,14 @@ class openaiObject():
             api_key=self.api_key
         )
 
-    def get_auth(self, timeout=DEFAULT_TIMEOUT):
+    def get_auth(self, timeout:Timeout = TIMEOUT):
         '''
         Authenticate with OpenAI API
         '''
         self.client.models.list(timeout=timeout)
         print("Authentication successful")
 
-    def get_completions(self, prompt, model, max_tokens, temperature, top_p, frequency_penalty, presence_penalty, stop, timeout=DEFAULT_TIMEOUT):
+    def get_completions(self, prompt, model, max_tokens, temperature, top_p, frequency_penalty, presence_penalty, stop, timeout:Timeout = TIMEOUT):
         '''
         Get text completions from OpenAI API
         '''
@@ -43,7 +45,7 @@ class openaiObject():
 
         return result
 
-    def get_transcript(self, audio_file, timeout=DEFAULT_TIMEOUT):
+    def get_transcript(self, audio_file, timeout:Timeout = TIMEOUT):
         '''
         Get text transcript from OpenAI API
         '''
@@ -55,7 +57,7 @@ class openaiObject():
 
         return result
 
-    def get_audio_translations(self, audio_file, timeout=DEFAULT_TIMEOUT):
+    def get_audio_translations(self, audio_file, timeout:Timeout = TIMEOUT):
         '''
         Get audio translations from OpenAI API
         '''
@@ -66,7 +68,7 @@ class openaiObject():
 
         return result
 
-    def get_chat_completions(self, model, messages, temperature, n, stop, max_tokens, only_text=False, schema_dict=None, timeout=DEFAULT_TIMEOUT):
+    def get_chat_completions(self, model, messages, temperature, n, stop, max_tokens, only_text=False, schema_dict=None, timeout:Timeout = TIMEOUT):
         '''
         Get chat completions from OpenAI API
         '''
@@ -147,11 +149,11 @@ class openaiObject():
 
 
 
-    def get_models(self, timeout=DEFAULT_TIMEOUT):
+    def get_models(self, timeout:Timeout = TIMEOUT):
         '''
         Returns the list of openai models
         '''
-        models = self.client.models.list(timeout=timeout)
+        models = self.client.with_options(max_retries=0).models.list(timeout=timeout)
         result = sorted([model.id for model in models.data])
 
         return result

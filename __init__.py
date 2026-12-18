@@ -28,6 +28,7 @@ __author__ = "David Cuello <david@rocketbot.com> | Nicolas Garcia <nicolas.garci
 __version__ = "3.0.0"
 
 try:
+    from httpx import Timeout
     import requests
     import os
     import sys
@@ -160,14 +161,19 @@ try:
     GET = "GET", 
     POST = "POST"
     DEFAULT_TIMEOUT = 600          # OpenAI default timeout.
-    DEFAULT_CONNECT_TIMEOUT = 30   # seconds to establish the connection
+    DEFAULT_CONNECT_TIMEOUT = 5   # Seconds to establish the connection
 
-    def to_seconds(value, default):
-        try:
-            value = float(value)
-            return value if value > 0 else default
-        except (TypeError, ValueError):
-            return default
+    def to_seconds(timeout_value, default):
+        timeout = default
+        if timeout_value not in (None, ""):
+            try:
+                timeout = float(timeout_value)
+            except ValueError:
+                raise Exception("The timeout must be a number in seconds")
+            if timeout_value <= 0:
+                raise Exception("The Timeout must be greater than 0")
+
+        return timeout
 
     def request(method, url, timeout, **kwargs):
         try:
@@ -225,8 +231,9 @@ try:
         if module == "Connect":
             api_key = GetParams("api_key")
             result = GetParams("result_var")
-            timeout = GetParams("timeout")
-            timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
+            connect_timeout = GetParams("connect_timeout") or ""
+            read_timeout = GetParams("read_timeout") or ""
+            timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
 
             try:
                 mod_openai = openaiObject(api_key)
@@ -246,8 +253,9 @@ try:
             max_tokens = int(GetParams("max_tokens")) if GetParams("max_tokens") else 256
             stop = GetParams("stop_sequence") if GetParams("stop_sequence") else None
             result = GetParams("result_var")
-            timeout = GetParams("timeout") or ""
-            timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
+            connect_timeout = GetParams("connect_timeout") or ""
+            read_timeout = GetParams("read_timeout") or ""
+            timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
 
             response = mod_openai.get_completions(prompt, model, max_tokens, temperature, 1, 0, 0, stop, timeout=timeout)
             
@@ -259,19 +267,20 @@ try:
         if module == "whisper":
             audio_file = GetParams("audio_file")
             result = GetParams("result_var")
-            timeout = GetParams("timeout") or ""
-            timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
+            connect_timeout = GetParams("connect_timeout") or ""
+            read_timeout = GetParams("read_timeout") or ""
+            timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
 
             response = mod_openai.get_transcript(audio_file, timeout=timeout)
-            print(timeout)
 
             SetVar(result, response)
             
         if module == "translate":
             audio_file = GetParams("audio_file")
             result = GetParams("result_var")
-            timeout = GetParams("timeout") or ""
-            timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
+            connect_timeout = GetParams("connect_timeout") or ""
+            read_timeout = GetParams("read_timeout") or ""
+            timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
             
             response = mod_openai.get_audio_translations(audio_file, timeout=timeout)
             SetVar(result, response)
@@ -290,17 +299,17 @@ try:
             image_path = GetParams("image_path") or None
             detail = GetParams("detail")
             schema_dict = GetParams("schema")
-
             connect_timeout = GetParams("connect_timeout") or ""
             read_timeout = GetParams("read_timeout") or ""
+            timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
 
             if not messages:
                 raise Exception("Messages parameter is required")
             
             if not detail:
                 detail = "low"
+                
             if image_path:
-                timeout = (to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT), to_seconds(read_timeout, DEFAULT_TIMEOUT))
                 base64_image = mod_openai.encode_image(image_path)
                 extension = image_path.split(".")[-1]
                 
@@ -377,8 +386,6 @@ try:
                     response = response.json()
 
             else:
-                timeout = to_seconds(read_timeout, DEFAULT_TIMEOUT)
-
                 if schema_dict:
                     schema_dict = ast.literal_eval(schema_dict)
 
@@ -389,19 +396,25 @@ try:
 
         if module == "getmodels":
             result = GetParams("result_var")
-            timeout = GetParams("timeout") or ""
-            timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
+            connect_timeout = GetParams("connect_timeout") or ""
+            read_timeout = GetParams("read_timeout") or ""
+
+            timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
 
             response = mod_openai.get_models(timeout=timeout)
             SetVar(result, response)
 
         if module == "OpenAI":
+            from httpx import Timeout
+            
             # This is an old version of the command, it is not visible anymore in the package.json in Rocketbot v2023, 
             # but it is still used by some users so it is kept here. Please do not delete it.
+
             prompt = GetParams("prompt")
             model = GetParams("model")
-            timeout = GetParams("timeout") or ""
-            timeout = to_seconds(timeout, DEFAULT_TIMEOUT)
+            connect_timeout = GetParams("connect_timeout") or ""
+            read_timeout = GetParams("read_timeout") or ""
+            timeout = Timeout(timeout= to_seconds(read_timeout, DEFAULT_TIMEOUT), connect= to_seconds(connect_timeout, DEFAULT_CONNECT_TIMEOUT))
 
             if not model:
                 model = "text-davinci-003"
