@@ -92,9 +92,9 @@
                             "pr": "Tempo para conectar (seg):"
                         },
                         "description": {
-                            "es": "Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.",
-                            "en": "Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.",
-                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30."
+                            "es": "Segundos máximos para establecer la conexión con OpenAi. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with OpenAi. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Padrão 30."
                         },
                         "id": "connect_timeout",
                         "css": "col-md-6",
@@ -340,9 +340,9 @@
                             "pr": "Tempo para conectar (seg):"
                         },
                         "description": {
-                            "es": "Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.",
-                            "en": "Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.",
-                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30."
+                            "es": "Segundos máximos para establecer la conexión con OpenAi. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with OpenAi. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Padrão 30."
                         },
                         "id": "connect_timeout",
                         "css": "col-md-6",
@@ -433,9 +433,9 @@
                             "pr": "Tempo para conectar (seg):"
                         },
                         "description": {
-                            "es": "Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.",
-                            "en": "Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.",
-                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30."
+                            "es": "Segundos máximos para establecer la conexión con OpenAi. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with OpenAi. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Padrão 30."
                         },
                         "id": "connect_timeout",
                         "css": "col-md-6",
@@ -552,9 +552,9 @@
                             "pr": "Tempo para conectar (seg):"
                         },
                         "description": {
-                            "es": "Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.",
-                            "en": "Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.",
-                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30."
+                            "es": "Segundos máximos para establecer la conexión con OpenAi. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with OpenAi. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Padrão 30."
                         },
                         "id": "connect_timeout",
                         "css": "col-md-6",
@@ -983,9 +983,9 @@
                             "pr": "Tempo para conectar (seg):"
                         },
                         "description": {
-                            "es": "Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.",
-                            "en": "Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.",
-                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30."
+                            "es": "Segundos máximos para establecer la conexión con OpenAi. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with OpenAi. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Padrão 30."
                         },
                         "id": "connect_timeout",
                         "css": "col-md-6",
@@ -1222,9 +1222,9 @@
                             "pr": "Tempo para conectar (seg):"
                         },
                         "description": {
-                            "es": "Segundos máximos para establecer la conexión con OpenAi. Solo aplica si se envia una imagen. Por defecto 30.",
-                            "en": "Maximum seconds to establish the connection with OpenAi. It only applies if an image is sent. Default 30.",
-                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Só se aplica se uma imagem for enviada. Padrão 30."
+                            "es": "Segundos máximos para establecer la conexión con OpenAi. Por defecto 30.",
+                            "en": "Maximum seconds to establish the connection with OpenAi. Default 30.",
+                            "pr": "Segundos máximos para estabelecer a conexão com o OpenAi. Padrão 30."
                         },
                         "id": "connect_timeout",
                         "css": "col-md-6",
